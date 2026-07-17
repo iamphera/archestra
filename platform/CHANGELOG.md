@@ -1,5 +1,45 @@
 # Changelog
 
+## [1.3.11](https://github.com/archestra-ai/archestra/compare/platform-v1.3.10...platform-v1.3.11) (2026-07-17)
+
+
+### Features
+
+* **agents:** show the "Accessible to" column to non-admins instead of the scope badge ([#6629](https://github.com/archestra-ai/archestra/issues/6629)) ([c679f7b](https://github.com/archestra-ai/archestra/commit/c679f7ba3bf905f35745bcf23716e2b67eb9e888))
+* **analytics:** report instance entity counts with heartbeat ([#6634](https://github.com/archestra-ai/archestra/issues/6634)) ([7e8a4d1](https://github.com/archestra-ai/archestra/commit/7e8a4d10e98954047b902c1187d82bc70ca50c9b))
+* **chat:** group sidebar recents into per-day date sections ([#6626](https://github.com/archestra-ai/archestra/issues/6626)) ([63c2455](https://github.com/archestra-ai/archestra/commit/63c24553e3a41973a2723272e7a7ef3a1a2a5a73))
+* **connect:** add client app, user, and session attribution for codex ([#6622](https://github.com/archestra-ai/archestra/issues/6622)) ([02ae7da](https://github.com/archestra-ai/archestra/commit/02ae7da9d0079a3083af21e9f5e9901090a17dd3))
+* **frontend:** warn before scoping a personal agent up shares its personal credentials ([#6661](https://github.com/archestra-ai/archestra/issues/6661)) ([445ccc1](https://github.com/archestra-ai/archestra/commit/445ccc1e11770ef857ac3af37c5ffa6300917cc2))
+* **llm-providers:** codex subscription in chat ([#6618](https://github.com/archestra-ai/archestra/issues/6618)) ([17b3b1f](https://github.com/archestra-ai/archestra/commit/17b3b1f02cc9fdd347cb63505b9243a0a0f2de28))
+* **mcp-apps:** let apps read the embedding chat's files via assignable built-in file tools ([#6531](https://github.com/archestra-ai/archestra/issues/6531)) ([f36b23c](https://github.com/archestra-ai/archestra/commit/f36b23c2d8dc1acb4d0d4942ec46d218371f9825))
+* **mcp:** confirm before pinning a personal MCP connection for a shared agent ([#6611](https://github.com/archestra-ai/archestra/issues/6611)) ([ecd4c9a](https://github.com/archestra-ai/archestra/commit/ecd4c9a76ab0b5093292970405fd5d87dcd261e6))
+
+
+### Bug Fixes
+
+* **apps:** let app admins see other users' personal apps in the list ([#6620](https://github.com/archestra-ai/archestra/issues/6620)) ([b047d2e](https://github.com/archestra-ai/archestra/commit/b047d2e23b13bf09cf0c43dab64032163dcabf01))
+* **apps:** let edit_app read its document from a file, and stop unavailable-tool loops ([#6659](https://github.com/archestra-ai/archestra/issues/6659)) ([9ac1289](https://github.com/archestra-ai/archestra/commit/9ac1289194249dc6682b36c4788fe91b89bfcc76))
+* archestra chat opened app awareness ([#6644](https://github.com/archestra-ai/archestra/issues/6644)) ([565b8d1](https://github.com/archestra-ai/archestra/commit/565b8d10ed8e08de0f60d4dabbb52c90fdc390a0))
+* **connection:** remove escape sequences from connection scripts ([#6653](https://github.com/archestra-ai/archestra/issues/6653)) ([2d12955](https://github.com/archestra-ai/archestra/commit/2d1295566fc13df4e97826040c11c805a051a213))
+* **connection:** remove shell escape sequences echos from connection scripts ([#6652](https://github.com/archestra-ai/archestra/issues/6652)) ([a3341f2](https://github.com/archestra-ai/archestra/commit/a3341f223f09bcedf5f6f913c48fb55310e8934d))
+* **deps:** bump mcp SDK to 1.28.1 to clear 3 HIGH CVEs ([#6655](https://github.com/archestra-ai/archestra/issues/6655)) ([9e210a0](https://github.com/archestra-ai/archestra/commit/9e210a0ae4bacc7aefdb0dc2a6eca5e2f19fe972))
+* **deps:** patch websocket-driver and @opentelemetry/core CVEs ([#6627](https://github.com/archestra-ai/archestra/issues/6627)) ([361f3a7](https://github.com/archestra-ai/archestra/commit/361f3a7a7d177ca16bf445768edca16962222e13))
+* **llm-providers:** classify key-validation failures instead of blaming the key ([#6632](https://github.com/archestra-ai/archestra/issues/6632)) ([39735b7](https://github.com/archestra-ai/archestra/commit/39735b74ecec7a3024ddc2e1ce4216314f7fbf24))
+* **llm-providers:** normalize assistant toolUse tool names for bedrock in (app) chat ([#6646](https://github.com/archestra-ai/archestra/issues/6646)) ([112ec63](https://github.com/archestra-ai/archestra/commit/112ec633a1e9b649183c4676859398af3b678ad2))
+* **sign-in:** link password reset hint to the docs page ([#6625](https://github.com/archestra-ai/archestra/issues/6625)) ([81812e9](https://github.com/archestra-ai/archestra/commit/81812e9a3a73cb245057bd78956937203131a9b1))
+
+
+### Code Refactoring
+
+* **apps:** delete dead backend symbols and unpin prose from apps tests ([#6663](https://github.com/archestra-ai/archestra/issues/6663)) ([28a4b8c](https://github.com/archestra-ai/archestra/commit/28a4b8cc4bd0ea3e084ac39e55e868fb7c971103))
+* **frontend:** simplify shared-credential confirm dialog copy ([#6654](https://github.com/archestra-ai/archestra/issues/6654)) ([eb54f70](https://github.com/archestra-ai/archestra/commit/eb54f70825dbe2a9433d28c3a2c3543fc753a310))
+* **skills-sandbox:** drop dead dagger-runtime config + fix stale RBAC/gating docs ([#6665](https://github.com/archestra-ai/archestra/issues/6665)) ([1b33bf5](https://github.com/archestra-ai/archestra/commit/1b33bf55f31d9a568d4db68096c68352a07143a5))
+
+
+### Miscellaneous Chores
+
+* recommend rust, playwright & tailwind vscode extensions ([#6623](https://github.com/archestra-ai/archestra/issues/6623)) ([8a61bc2](https://github.com/archestra-ai/archestra/commit/8a61bc2f17cee7cf75ca1f362e77e044e91d7286))
+
 ## [1.3.10](https://github.com/archestra-ai/archestra/compare/platform-v1.3.9...platform-v1.3.10) (2026-07-15)
 
 
