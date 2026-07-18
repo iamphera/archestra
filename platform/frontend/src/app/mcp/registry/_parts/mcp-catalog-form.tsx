@@ -100,6 +100,7 @@ import {
   type McpCatalogFormValues,
 } from "./mcp-catalog-form.types";
 import {
+  createMcpCatalogFormValues,
   transformCatalogItemToFormValues,
   transformFormToApiData,
 } from "./mcp-catalog-form.utils";
@@ -261,52 +262,7 @@ export function McpCatalogForm({
     resolver: zodResolver(formSchema as any),
     defaultValues: initialValues
       ? transformCatalogItemToFormValues(initialValues, undefined)
-      : (formValues ?? {
-          name: "",
-          description: "",
-          icon: null,
-          serverType: "remote",
-          multitenant: false,
-          serverUrl: "",
-          authMethod: "none",
-          includeBearerPrefix: true,
-          authHeaderName: "",
-          additionalHeaders: [],
-          enterpriseManagedConfig: null,
-          oauthConfig: {
-            client_id: "",
-            client_secret: "",
-            audience: "",
-            redirect_uris:
-              typeof window !== "undefined"
-                ? `${window.location.origin}/oauth-callback`
-                : "",
-            scopes: "read, write",
-            additional_scopes: "offline_access",
-            supports_resource_metadata: true,
-            grantType: "authorization_code",
-            authServerUrl: "",
-            authorizationEndpoint: "",
-            wellKnownUrl: "",
-            resourceMetadataUrl: "",
-            tokenEndpoint: "",
-          },
-          localConfig: {
-            command: "",
-            arguments: "",
-            environment: [],
-            envFrom: [],
-            dockerImage: "",
-            transportType: "streamable-http",
-            httpPort: "",
-            httpPath: "/mcp",
-            serviceAccount: "",
-            imagePullSecrets: [],
-          },
-          scope: "personal",
-          teams: [],
-          environmentId: null,
-        }),
+      : (formValues ?? createMcpCatalogFormValues()),
   });
 
   // Expose imperative submit to parent

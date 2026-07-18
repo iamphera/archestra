@@ -12,6 +12,56 @@ import type { McpCatalogFormValues } from "./mcp-catalog-form.types";
 type McpCatalogApiData =
   archestraApiTypes.CreateInternalMcpCatalogItemData["body"];
 
+export function createMcpCatalogFormValues(): McpCatalogFormValues {
+  return {
+    name: "",
+    description: "",
+    icon: null,
+    serverType: "remote",
+    multitenant: false,
+    serverUrl: "",
+    authMethod: "none",
+    includeBearerPrefix: true,
+    authHeaderName: "",
+    additionalHeaders: [],
+    enterpriseManagedConfig: null,
+    oauthConfig: {
+      client_id: "",
+      client_secret: "",
+      audience: "",
+      resource: "",
+      redirect_uris:
+        typeof window !== "undefined"
+          ? `${window.location.origin}/oauth-callback`
+          : "",
+      scopes: "read, write",
+      additional_scopes: "offline_access",
+      supports_resource_metadata: true,
+      grantType: "authorization_code",
+      authServerUrl: "",
+      authorizationEndpoint: "",
+      wellKnownUrl: "",
+      resourceMetadataUrl: "",
+      tokenEndpoint: "",
+    },
+    localConfig: {
+      command: "",
+      arguments: "",
+      environment: [],
+      envFrom: [],
+      dockerImage: "",
+      transportType: "streamable-http",
+      httpPort: "",
+      httpPath: "/mcp",
+      serviceAccount: "",
+      imagePullSecrets: [],
+    },
+    scope: "personal",
+    teams: [],
+    environmentId: null,
+  };
+}
+
 // Transform function to convert form values to API format
 export function transformFormToApiData(
   values: McpCatalogFormValues,

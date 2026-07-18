@@ -1,7 +1,7 @@
 "use client";
 
 import { MCP_CATALOG_CLONE_QUERY_PARAM } from "@archestra/shared";
-import { ArrowLeft, Copy, PencilRuler, Search } from "lucide-react";
+import { ArrowLeft, Copy, FileJson, PencilRuler, Search } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -13,6 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useFeature } from "@/lib/config/config.query";
 import {
   useCreateInternalMcpCatalogItem,
   useInternalMcpCatalog,
@@ -25,6 +26,7 @@ import {
   buildCloneFormValues,
   transformFormToApiData,
 } from "../_parts/mcp-catalog-form.utils";
+import { McpConfigImportDialog } from "../_parts/mcp-config-import-dialog";
 
 type SourceSubStep = "source" | "configure";
 
@@ -33,6 +35,7 @@ export default function NewMcpCatalogItemPage() {
   const searchParams = useSearchParams();
   const createMutation = useCreateInternalMcpCatalogItem();
   const { data: catalogItems } = useInternalMcpCatalog();
+  const isLocalMcpEnabled = Boolean(useFeature("orchestratorK8sRuntime"));
 
   // ?clone=<catalogId> seeds the form from an existing item (used by the
   // Clone action on the item detail page) and skips the source step.
@@ -48,6 +51,7 @@ export default function NewMcpCatalogItemPage() {
     cloneSourceId ? "configure" : "source",
   );
   const [browsingCatalog, setBrowsingCatalog] = useState(false);
+  const [importDialogOpen, setImportDialogOpen] = useState(false);
   const [prefilledValues, setPrefilledValues] = useState<
     McpCatalogFormValues | undefined
   >(undefined);
@@ -67,6 +71,12 @@ export default function NewMcpCatalogItemPage() {
   };
 
   const handleSelectFromCatalog = (formValues: McpCatalogFormValues) => {
+    setPrefilledValues(formValues);
+    setBrowsingCatalog(false);
+    setStep("configure");
+  };
+
+  const handleImportConfig = (formValues: McpCatalogFormValues) => {
     setPrefilledValues(formValues);
     setBrowsingCatalog(false);
     setStep("configure");
@@ -99,7 +109,7 @@ export default function NewMcpCatalogItemPage() {
       <SetupStepper activeStep="configuration" />
 
       {step === "source" && !browsingCatalog && (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-3">
           <button
             type="button"
             className="text-left"
@@ -139,8 +149,33 @@ export default function NewMcpCatalogItemPage() {
               </CardHeader>
             </Card>
           </button>
+          <button
+            type="button"
+            className="text-left"
+            onClick={() => setImportDialogOpen(true)}
+          >
+            <Card className="h-full transition-colors hover:border-primary/50 hover:bg-muted/40">
+              <CardHeader>
+                <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
+                  <FileJson className="h-5 w-5" />
+                </div>
+                <CardTitle>Import Configuration</CardTitle>
+                <CardDescription>
+                  Paste JSON from an MCP client, registry, or catalog to
+                  pre-fill the form.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </button>
         </div>
       )}
+
+      <McpConfigImportDialog
+        open={importDialogOpen}
+        onOpenChange={setImportDialogOpen}
+        onImport={handleImportConfig}
+        localMcpEnabled={isLocalMcpEnabled}
+      />
 
       {step === "source" && browsingCatalog && (
         <div className="space-y-3">
